@@ -18,5 +18,12 @@ response = client.calls.create(
     answer_url='https://s3.amazonaws.com/static.plivo.com/answer.xml',
     answer_method='GET'
 )
-
+"""
+Answer.xml
+<Response>
+    <Speak>
+    Congratulations! You've made your first outbound call!
+    </Speak>
+</Response>
+"""
 print(response)
