@@ -60,8 +60,7 @@ def get_websocket_url(host: str, body_data: dict = None):
     else:
         return base_url
 
-
-@app.get("/")
+@app.api_route("/answer/", methods=['GET', 'POST']) # method changed from get to api_route to allow post request
 async def start_call(
     request: Request,
     # Optional Plivo parameters that are automatically passed by Plivo

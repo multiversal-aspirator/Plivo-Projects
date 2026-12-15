@@ -22,7 +22,7 @@ from pipecat.runner.types import RunnerArguments
 from pipecat.runner.utils import create_transport
 from pipecat.services.plivo.tts import PlivoTTSService
 from pipecat.services.deepgram.stt import DeepgramSTTService
-from pipecat.services.google import GoogleLLMService
+from pipecat.services.google.llm import GoogleLLMService # from pipecat.services.google import GoogleLLMService is given wrong in Plivo's implementation on https://www.plivo.com/docs/voice-agents/audio-streaming/integration-guides/pipecat/gemini-cartesia
 from pipecat.transports.base_transport import BaseTransport
 from pipecat.transports.websocket.fastapi import FastAPIWebsocketParams
 from pipecat.workers.runner import WorkerRunner
@@ -33,7 +33,7 @@ load_dotenv()
 async def run_bot(transport: BaseTransport, handle_sigint: bool):
     llm = GoogleLLMService(
         api_key=os.getenv("GOOGLE_API_KEY"),
-        model="gemini-1.5-flash",  # or gemini-1.5-pro
+        model="gemini-3.5-flash-lite",  # or gemini-1.5-pro
     )
 
     stt = DeepgramSTTService(api_key=os.getenv("DEEPGRAM_API_KEY"))
