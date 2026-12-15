@@ -1,0 +1,5 @@
+Flask
+plivo
+python-dotenv
+pipecat-ai[deepgram,google,plivo]
+uvicorn

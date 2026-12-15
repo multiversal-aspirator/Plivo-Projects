@@ -1,4 +1,6 @@
 .venv/
-.env
+*.env
 __pycache__/
 *.pdf
+Project1/pipecat-examples
+*.lock
