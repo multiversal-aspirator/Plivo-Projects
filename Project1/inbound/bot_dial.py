@@ -34,10 +34,17 @@ from pipecat.processors.frame_processor import FrameDirection
 from pipecat.services.google.llm import GoogleLLMService
 from pipecat.serializers.plivo import PlivoFrameSerializer
 
+#Handle Barge-in
+#from pipecat.audio.vad.silero import SileroVADAnalyzer
+from pipecat.turns.user_start import MinWordsUserTurnStartStrategy
+from pipecat.turns.user_turn_strategies import UserTurnStrategies
+
+
 load_dotenv()
 
 async def handoff_to_human(params : FunctionCallParams):
     """
+    Tool to be used when asked to be talked to a human
     Call this immediately when the user asks for a human, agent, or representative or for any escalation request.
     """
     await params.llm.push_frame(
@@ -72,11 +79,31 @@ async def run_bot(transport: BaseTransport, handle_sigint: bool):
         ),
     )
 
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You are a helpful voice assistant. "
+                "If the user asks for a human, live agent, representative, or escalation, "
+                "immediately call the handoff_to_human tool and do not try to handle it yourself."
+            ),
+        }
+    ]
 
-    context = LLMContext(tools=[handoff_to_human])
+    context = LLMContext(messages=messages, tools=[handoff_to_human])
+    '''user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
+        context,
+        user_params=LLMUserAggregatorParams(
+            vad_analyzer=SileroVADAnalyzer(),
+        ),
+    )'''
+
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
         context,
         user_params=LLMUserAggregatorParams(
+            user_turn_strategies=UserTurnStrategies(
+                start=[MinWordsUserTurnStartStrategy(min_words=3)],
+            ),
             vad_analyzer=SileroVADAnalyzer(),
         ),
     )
