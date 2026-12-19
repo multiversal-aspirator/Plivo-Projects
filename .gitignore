@@ -4,3 +4,4 @@ __pycache__/
 *.pdf
 Project1/pipecat-examples
 *.lock
+launch.json
