@@ -43,6 +43,8 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 import plivo
 import asyncio
 
+#for Metrics
+from pipecat.observers.loggers.metrics_log_observer import MetricsLogObserver
 
 load_dotenv()
 
@@ -167,6 +169,7 @@ async def run_bot(transport: BaseTransport,
             enable_metrics=True,
             enable_usage_metrics=True,
         ),
+        observers=[MetricsLogObserver()]
     )
 
     runner = WorkerRunner(handle_sigint=handle_sigint)

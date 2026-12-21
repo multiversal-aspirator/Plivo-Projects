@@ -5,3 +5,4 @@ __pycache__/
 Project1/pipecat-examples
 *.lock
 .vscode/
+*.txt

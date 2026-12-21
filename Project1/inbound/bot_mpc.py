@@ -46,6 +46,9 @@ import asyncio
 #for mpc
 from pipecat.frames.frames import FunctionCallResultProperties
 
+#for Metrics
+from pipecat.observers.loggers.metrics_log_observer import MetricsLogObserver
+
 load_dotenv()
 
 auth_id = os.environ["PLIVO_AUTH_ID"]
@@ -217,6 +220,7 @@ async def run_bot(transport: BaseTransport,
             enable_metrics=True,
             enable_usage_metrics=True,
         ),
+        observers=[MetricsLogObserver()]
     )
 
     runner = WorkerRunner(handle_sigint=handle_sigint)
